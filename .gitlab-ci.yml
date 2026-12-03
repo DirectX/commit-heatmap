@@ -1,0 +1,76 @@
+# Пайплайн рассчитан на GitLab Runner с docker-executor (agent с docker-in-docker
+# не требуется для самих джоб — нужны только ordinary docker images из реестра;
+# dind-агент можно использовать, если позже добавлять dockerBuild-этап).
+#
+# Пайплайн обязан быть ЗЕЛЁНЫМ на main и на ветке команды до её фикса,
+# и остаться зелёным после фикса (см. qa/README.md про test.fails).
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "web"
+
+stages: [quality, test, build, pages]
+
+default:
+  image: node:22-alpine
+  interruptible: true
+
+.node_base:
+  before_script:
+    - npm ci --no-audit --no-fund
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - node_modules/
+
+lint:
+  extends: .node_base
+  stage: quality
+  script:
+    - npm run lint
+
+test:
+  extends: .node_base
+  stage: test
+  script:
+    - npx vitest run --coverage --reporter=default --reporter=junit --outputFile=reports/junit.xml
+  artifacts:
+    when: always
+    reports:
+      junit: reports/junit.xml
+    paths:
+      - coverage/
+
+build:
+  extends: .node_base
+  stage: build
+  script:
+    - npm run build
+  artifacts:
+    paths:
+      - dist/
+
+pages:
+  extends: .node_base
+  stage: pages
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - npm run build
+    - cp -r dist public
+  artifacts:
+    paths:
+      - public
+
+# Информационная проверка зависимостей. job намеренно allow_failure,
+# пока не закрыт тикет QA-009 (см. qa/BUG-009-dependencies.md).
+deps-audit:
+  extends: .node_base
+  stage: quality
+  allow_failure: true
+  script:
+    - npm audit --audit-level=high

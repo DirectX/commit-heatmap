@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>commit-heatmap — учебный дашборд</title>
+    <link rel="stylesheet" href="/demo/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>commit-heatmap</h1>
+      <p class="muted">
+        Учебный дашборд GitLab-активности. Данные — <code>data/commits.csv</code>.
+        Наведите курсор на квадратик — тултип подскажет дату, силу и авторов.
+        Открыт курс: форкни, почини свой баг, оформи MR.
+      </p>
+    </header>
+    <main>
+      <section class="card" id="card-2026">
+        <h2>2026</h2>
+        <p class="muted">
+          Основной год. Сводка: <b id="total-2026"></b> коммитов за год.
+        </p>
+        <div id="chart-2026" class="chart"></div>
+        <div class="spark-wrap">
+          <span class="muted">тренд (скользящее среднее, 7):</span>
+          <div id="spark-2026"></div>
+        </div>
+      </section>
+      <section class="card" id="card-2000">
+        <h2>2000</h2>
+        <p class="muted">
+          високосный год-проверка (29.02.2000 должен существовать);
+          Сводка: <b id="total-2000"></b> коммитов.
+        </p>
+        <div id="chart-2000" class="chart"></div>
+        <div class="spark-wrap">
+          <span class="muted">тренд:</span>
+          <div id="spark-2000"></div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p class="muted">
+        Два графика на одной странице — не случайно: см. тикеты про id и
+        экранирование имён авторов (например, <i>Ann &amp; &lt;QA&gt;</i>).
+      </p>
+    </footer>
+    <script type="module" src="/demo/main.js"></script>
+  </body>
+</html>

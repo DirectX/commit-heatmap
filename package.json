@@ -1,0 +1,32 @@
+{
+  "name": "commit-heatmap",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Учебный проект курса по Git/GitLab: SVG-тепловая карта активности по CSV с коммитами",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage",
+    "lint": "eslint .",
+    "fmt": "prettier --write .",
+    "gen-data": "node scripts/gen-data.mjs"
+  },
+  "dependencies": {
+    "svg.js": "^2.7.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^9.0.0",
+    "prettier": "^3.0.0",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}
